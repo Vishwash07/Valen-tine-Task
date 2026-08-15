@@ -1,5 +1,12 @@
+:root {
+  --romantic-font: "Great", cursive;
+  --button-font: "Lobster", cursive;
+  --text-stroke: 2px #71004f;
+  --player-aspect-ratio: 16 / 9;
+}
+
 body {
-  font-family: "Great", cursive; /* Change to a romantic cursive font */
+  font-family: var(--romantic-font); /* Change to a romantic cursive font */
   background-color: #ffdde1;
   display: flex;
   align-items: center;
@@ -10,15 +17,18 @@ body {
   font-size: 35px;
   color: rgb(42, 18, 34);
 }
+.hh,
+.pp {
+  -webkit-text-stroke: var(--text-stroke);
+  font-family: var(--romantic-font);
+}
+
 .hh {
-  -webkit-text-stroke: 2px #71004f;
   font-weight: 900;
 }
-.pp {
-  -webkit-text-stroke: 2px #71004f;
 
+.pp {
   font-size: 50px;
-  font-family: 'Great', cursive;
   font-weight: 800;
 }
 
@@ -59,14 +69,16 @@ body .container {
 @media (max-width: 768px) {
   #youtube-player-container {
     width: 90vw;
-    height: 50.625vw; /* 16:9 aspect ratio */
+    aspect-ratio: var(--player-aspect-ratio);
+    height: auto;
   }
 }
 
 @media (min-width: 769px) {
   #youtube-player-container {
     width: 700px;
-    height: 394px; /* 16:9 aspect ratio */
+    aspect-ratio: var(--player-aspect-ratio);
+    height: auto;
   }
 }
 
@@ -80,7 +92,7 @@ body .container {
   font-size: 26px;
   cursor: pointer;
   position: relative;
-  font-family: "Lobster", cursive;
+  font-family: var(--button-font);
 }
 
 .buttons button:hover {
