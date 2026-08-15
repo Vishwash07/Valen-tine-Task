@@ -127,3 +127,13 @@ function showMessage(response) {
   }
 
 }
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    onYouTubeIframeAPIReady,
+    onPlayerReady,
+    onPlayerStateChange,
+    onPlayerError,
+    showMessage
+  };
+}
